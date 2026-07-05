@@ -22,6 +22,12 @@ Rather than downloading the entire dataset, the client only queries the specific
    * **URL:** *(Paste the raw GitHub URL)*
 5. Click **Add**. QGIS will stream only the visible features as you pan and zoom.
 
+> [!WARNING]
+> You must copy the **raw file link** starting with `https://raw.githubusercontent.com/...` instead of the main GitHub repository webpage (`https://github.com/...`). Standard GitHub webpage URLs contain HTML and will return a "Source de données non valide" (Invalid Data Source) or "Connexion expirée" error in QGIS.
+>
+> *   **Correct (Raw Link):** `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_buildings.fgb`
+> *   **Incorrect (Webpage Link):** `https://github.com/kacemamine721-star/monastir_pv_analysis/blob/main/campus_buildings.fgb`
+
 ---
 
 ## Spatial Data Catalog (EPSG:4326 / WGS 84)
