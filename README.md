@@ -1,80 +1,94 @@
 # Monastir University Campus — Serverless WebGIS Spatial Datasets
 
-This repository hosts the spatial vector and raster datasets of the solar suitability and energy integration framework developed for the Monastir University Campus in Monastir, Tunisia. 
+This repository hosts the spatial datasets generated for the Monastir University Campus solar suitability and energy integration workflow. The published layers are packaged in cloud-native formats so they can be consumed directly from static hosting without requiring a dedicated GIS server.
 
-All datasets are packaged in cloud-native formats designed for serverless consumption:
-* **Vector Layers:** Packaged in the **FlatGeobuf (`.fgb`)** format.
-* **Raster Layers:** Packaged in the **Cloud-Optimized GeoTIFF (`.cog.tif`)** format.
+## Overview
 
-## Why Cloud-Native Formats (FlatGeobuf & COG)?
+This project provides a serverless-ready geospatial data package for:
 
-Unlike traditional geospatial formats (like Shapefiles or standard GeoTIFFs), both **FlatGeobuf** and **COGs** are designed for high-performance cloud distribution. They feature internal structural indexes (Hilbert R-tree for FlatGeobuf; internal tiling and overviews for COGs) that allow GIS clients (such as QGIS, ArcGIS Pro, or MapLibre GL JS) to retrieve features and pixels dynamically using **HTTP Range Requests**. 
+- solar rooftop suitability analysis,
+- photovoltaic yield estimation,
+- urban building energy modeling,
+- and regional AgriPV suitability assessment.
 
-Rather than downloading the entire dataset, the client only queries the specific bounding box or resolution level currently visible in the map canvas. This drastically saves bandwidth, reduces latency, and enables complete serverless spatial hosting directly out of a standard web server or repository.
+The data is organized into two complementary layers:
+
+- Vector datasets in FlatGeobuf format (.fgb)
+- Raster datasets in Cloud-Optimized GeoTIFF format (.cog.tif)
+
+## Why These Formats?
+
+FlatGeobuf and Cloud-Optimized GeoTIFF are ideal for modern cloud-based geospatial distribution because they support efficient partial reads over HTTP. Instead of downloading an entire file, GIS clients can request only the features or map tiles needed for the current view.
+
+This makes the workflow:
+
+- lightweight,
+- fast to load,
+- bandwidth-efficient,
+- and fully compatible with serverless hosting.
+
+## Quick Start in QGIS
+
+### Vector Layers (.fgb)
+
+1. Copy the raw GitHub URL of the desired vector layer.
+2. In QGIS, open Layer > Add Layer > Add Vector Layer.
+3. Choose Source Type: Protocol: HTTP(S), cloud, etc.
+4. Set the protocol to HTTP and paste the raw URL.
+5. Click Add.
+
+### Raster Layers (.tif)
+
+1. Copy the raw GitHub URL of the desired raster layer.
+2. In QGIS, open Layer > Add Layer > Add Raster Layer.
+3. Choose Source Type: Protocol: HTTP(S), cloud, etc.
+4. Set the protocol to HTTP and paste the raw URL.
+5. Click Add.
+
+> Important: Use the raw GitHub link rather than the standard webpage link. The correct URL should begin with https://raw.githubusercontent.com/...
 
 ---
 
-## How to Consume Datasets in QGIS
-
-### 1. Vector Datasets (`.fgb`)
-1. Copy the raw file URL of any vector dataset from the catalog below.
-2. In QGIS, navigate to the top menu and select: **Layer > Add Layer > Add Vector Layer...**
-3. Under **Source Type**, select **Protocol: HTTP(S), cloud, etc.**
-4. Under **Protocol**, set:
-   * **Protocol type:** `HTTP`
-   * **URL:** *(Paste the raw GitHub URL)*
-5. Click **Add**. QGIS will stream only the visible vector features as you pan and zoom.
-
-### 2. Raster Datasets (`.tif`)
-1. Copy the raw file URL of any raster dataset from the catalog below.
-2. In QGIS, navigate to the top menu and select: **Layer > Add Layer > Add Raster Layer...**
-3. Under **Source Type**, select **Protocol: HTTP(S), cloud, etc.**
-4. Under **Protocol**, set:
-   * **Protocol type:** `HTTP`
-   * **URL:** *(Paste the raw GitHub URL)*
-5. Click **Add**. QGIS will read the internal metadata, fetching only the required zoom pyramids and image blocks on the fly.
-
-> [!WARNING]
-> You must copy the **raw file link** starting with `https://raw.githubusercontent.com/...` instead of the main GitHub repository webpage UI link (`https://github.com/...`). Standard GitHub webpage URLs contain HTML wrapper code and will return an invalid data source error or connection timeout in QGIS.
->
-> * **Correct (Raw Link):** `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_buildings.fgb`
-> * **Incorrect (Webpage Link):** `https://github.com/kacemamine721-star/monastir_pv_analysis/blob/main/campus_buildings.fgb`
-
----
-
-## Spatial Data Catalog (EPSG:4326 / WGS 84)
-
-All raw vector and raster layers are hosted permanently on GitHub Raw:
+## Spatial Data Catalog
 
 ### Vector Datasets (FlatGeobuf)
 
-| Dataset / File | Features | Size | Raw GitHub URL |
-| :--- | :---: | :---: | :--- |
-| **Campus Buildings** <br>`campus_buildings.fgb` | 195 | 155 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_buildings.fgb` |
-| **Existing Solar Panels** <br>`existing_solar_panels.fgb` | 38 | 9 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/existing_solar_panels.fgb` |
-| **Governorate Scored Buildings** <br>`scored_buildings_governorate.fgb` | 23,785 | 12.7 MB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/scored_buildings_governorate.fgb` |
-| **Monastir Schools** <br>`schools_monastir.fgb` | 76 | 82 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/schools_monastir.fgb` |
-| **Electricity Grid (OSM)** <br>`electricity_grid.fgb` | 161 | 89 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/electricity_grid.fgb` |
-| **Governorate Boundary** <br>`governorate_boundary.fgb` | 1 | 62 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/governorate_boundary.fgb` |
-| **Delegations Boundaries** <br>`delegations.fgb` | 13 | 142 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/delegations.fgb` |
-| **Campus Boundary** <br>`campus_boundary.fgb` | 1 | 1.6 KB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_boundary.fgb` |
+| Dataset | File | Raw GitHub URL |
+|---|---|---|
+| Campus boundary | [campus_boundary.fgb](WEBGIS_SERVICE/data/vector/campus_boundary.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_boundary.fgb |
+| Campus buildings | [campus_buildings.fgb](WEBGIS_SERVICE/data/vector/campus_buildings.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_buildings.fgb |
+| Delegations | [delegations.fgb](WEBGIS_SERVICE/data/vector/delegations.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/delegations.fgb |
+| Electricity grid | [electricity_grid.fgb](WEBGIS_SERVICE/data/vector/electricity_grid.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/electricity_grid.fgb |
+| Existing solar panels | [existing_solar_panels.fgb](WEBGIS_SERVICE/data/vector/existing_solar_panels.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/existing_solar_panels.fgb |
+| Governorate boundary | [governorate_boundary.fgb](WEBGIS_SERVICE/data/vector/governorate_boundary.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/governorate_boundary.fgb |
+| Schools in Monastir | [schools_monastir.fgb](WEBGIS_SERVICE/data/vector/schools_monastir.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/schools_monastir.fgb |
+| Scored buildings (governorate) | [scored_buildings_governorate.fgb](WEBGIS_SERVICE/data/vector/scored_buildings_governorate.fgb) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/scored_buildings_governorate.fgb |
 
 ### Raster Datasets (Cloud-Optimized GeoTIFF)
 
-| Dataset / File | Resolution / Bands | Size | Raw GitHub URL |
-| :--- | :---: | :---: | :--- |
-| **Campus Solar Irradiation Map** <br>`campus_solar_irradiation.tif` | 1m / 1 Band | *[Insert Size]* MB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_solar_irradiation.tif` |
-| **Land Cover Classification (Sentinel-2)** <br>`agripv_land_cover.tif` | 10m / 1 Band | *[Insert Size]* MB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/agripv_land_cover.tif` |
-| **Digital Surface Model (DSM)** <br>`campus_dsm.tif` | 1m / 1 Band | *[Insert Size]* MB | `https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/campus_dsm.tif` |
+| Dataset | File | Raw GitHub URL |
+|---|---|---|
+| AgriPV suitability | [agripv_suitability_cog.tif](WEBGIS_SERVICE/data/raster/agripv_suitability_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/agripv_suitability_cog.tif |
+| AgriPV suitability tiers | [agripv_tiers_cog.tif](WEBGIS_SERVICE/data/raster/agripv_tiers_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/agripv_tiers_cog.tif |
+| GHI at 30 m | [ghi_30m_cog.tif](WEBGIS_SERVICE/data/raster/ghi_30m_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/ghi_30m_cog.tif |
+| PV output at 30 m | [pvout_30m_cog.tif](WEBGIS_SERVICE/data/raster/pvout_30m_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/pvout_30m_cog.tif |
+| Corrected PV yield | [pv_yield_corrected_cog.tif](WEBGIS_SERVICE/data/raster/pv_yield_corrected_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/pv_yield_corrected_cog.tif |
+| Rooftop suitability | [rooftop_suitability_cog.tif](WEBGIS_SERVICE/data/raster/rooftop_suitability_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/rooftop_suitability_cog.tif |
+| Roof irradiation | [roof_irradiation_cog.tif](WEBGIS_SERVICE/data/raster/roof_irradiation_cog.tif) | https://raw.githubusercontent.com/kacemamine721-star/monastir_pv_analysis/main/roof_irradiation_cog.tif |
 
 ---
 
-## Framework Methodologies Summary
+## Methodology Summary
 
-* **Governorate-Scale Agrivoltaic Suitability (AgriPV):** Land cover classification (bare soil/fallow) extracted using Random Forest classification on Sentinel-2 multi-spectral bands, evaluated using MCDA Siting (AHP) against road, grid, and slope criteria.
-* **Campus-Scale Solar PV & UBEM Integration:** Buildings-only LoD1 DSM generated by intersecting extruded 1 m footprints with a DTM. Monthly global, diffuse, and direct solar irradiation modeled via GRASS GIS `r.sun`. Real-world temperature-corrected yield calculated using NOCT models.
-* **UBEM Energy Demand & Indicators:** Energy demand modeled per building archetype (Classroom, Lab, Administrative, Library, Dormitory) mapped to Gross Floor Area (GFA) and validated using active solar array overlays on FSM campus blocks.
+This dataset package supports two complementary spatial workflows:
+
+- Governorate-scale AgriPV suitability assessment using land cover classification and multi-criteria decision analysis.
+- Campus-scale solar PV and urban building energy modeling, including rooftop suitability, solar yield estimation, and energy demand evaluation.
+
+Together, these layers form a serverless-ready geospatial dataset collection suitable for planning, research, and GIS-based decision support.
+
+---
 
 ## License
 
-This repository is licensed under the [MIT License](LICENSE).
+This repository is licensed under the MIT License.
